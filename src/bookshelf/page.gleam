@@ -15,7 +15,7 @@ import lustre/element/svg
 pub fn home(books: List(Book)) -> String {
   element.fragment([
     html.header([attribute.class("bookshelf-header")], [
-      html.h1([], [html.text("I miei libri")]),
+      html.h1([], [html.text("My books")]),
       html.a(
         [
           attribute.class("add-book-button"),
@@ -75,7 +75,7 @@ pub fn new_book_slot_form() {
                 attribute.required(True),
                 attribute.pattern("[\\S\\s]+[\\S]+"),
                 attribute.aria_label("A non empty title"),
-                attribute.placeholder("Titolo"),
+                attribute.placeholder("Title"),
               ]),
             ]),
             html.div([attribute.class("book-status")], [
@@ -91,7 +91,7 @@ pub fn new_book_slot_form() {
               ]),
               html.button(
                 [attribute.type_("submit"), attribute.class("update-button")],
-                [html.text("Aggiungi")],
+                [html.text("Add")],
               ),
             ]),
           ]),
@@ -177,7 +177,7 @@ fn delete_form(book: Book) -> Element(msg) {
       attribute.method("POST"),
       attribute(
         "onsubmit",
-        "return confirm(\"Sicuro di voler eliminare il libro?\")",
+        "return confirm(\"Are you sure you want to delete the book?\")",
       ),
     ],
     [
@@ -264,7 +264,7 @@ fn to_read_status(isbn: String) -> Element(msg) {
     [
       html.button(
         [attribute.type_("submit"), attribute.class("update-button")],
-        [html.text("Inizia a leggere")],
+        [html.text("Start reading")],
       ),
     ],
   )
@@ -275,7 +275,7 @@ fn reading_status(isbn: String, start_date: Date) -> Element(msg) {
     html.p([], [
       html.text(date_to_string(start_date)),
       html.br([]),
-      html.text("in lettura"),
+      html.text("reading"),
     ]),
     html.form(
       [
@@ -291,7 +291,7 @@ fn reading_status(isbn: String, start_date: Date) -> Element(msg) {
             attribute.type_("submit"),
             attribute.class("update-button"),
           ],
-          [html.text("Ho finito il libro")],
+          [html.text("I finished the book")],
         ),
       ],
     ),
@@ -299,7 +299,7 @@ fn reading_status(isbn: String, start_date: Date) -> Element(msg) {
 }
 
 fn dropped_status(start_date: Date, _drop_date: Date) -> Element(msg) {
-  html.text(date_to_string(start_date) <> " - abbandonato")
+  html.text(date_to_string(start_date) <> " - dropped")
 }
 
 fn date_to_string(date: Date) {
@@ -314,18 +314,18 @@ fn date_to_string(date: Date) {
 
 fn month_to_string(month: Month) -> String {
   case month {
-    January -> "gennaio"
-    February -> "febbraio"
-    March -> "marzo"
-    April -> "aprile"
-    May -> "maggio"
-    June -> "giugno"
-    July -> "luglio"
-    August -> "agosto"
-    September -> "settembre"
-    October -> "ottobre"
-    November -> "novembre"
-    December -> "dicembre"
+    January -> "january"
+    February -> "february"
+    March -> "march"
+    April -> "april"
+    May -> "may"
+    June -> "june"
+    July -> "july"
+    August -> "august"
+    September -> "september"
+    October -> "october"
+    November -> "november"
+    December -> "december"
   }
 }
 
@@ -333,7 +333,7 @@ fn layout(element: Element(msg)) -> String {
   element.fragment([
     html.title([], "Bookshelf"),
     html.meta([attribute.charset("utf-8")]),
-    html.meta([attribute.lang("it")]),
+    html.meta([attribute.lang("en")]),
     html.meta([
       attribute.name("viewport"),
       attribute.content("width=device-width, initial-scale=1"),

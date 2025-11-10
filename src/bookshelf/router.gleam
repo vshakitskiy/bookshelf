@@ -163,7 +163,6 @@ type BookData {
 }
 
 fn book_data(form: FormData) -> Result(BookData, Nil) {
-  echo form
   case form.values {
     [#("isbn", isbn), #("title", title)] -> {
       let cover = case form.files {
